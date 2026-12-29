@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#32101f">
+  <title>Happy New Year, My Love</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script defer src="js/config.js"></script>
+  <script defer src="js/countdown.js"></script>
+  <script defer src="js/music-player.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/interactions.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <main id="pages">
+    <section class="page active" id="countdown" aria-label="New Year countdown">
+      <div class="panel countdown-card">
+        <div class="couple-tile" aria-hidden="true"></div>
+        <span class="eyebrow" id="countdown-label"></span>
+        <h1>Ready For <em data-name></em>’s<br> New Year?</h1>
+        <p>Tap below to count down to midnight together!</p>
+        <div id="countdown-display" aria-live="polite"></div>
+        <button class="primary" id="start-countdown">✦ Start Midnight Countdown</button>
+      </div>
+    </section>
+    <section class="page" id="greeting" aria-label="Hello, My Love" hidden>
+      <div class="panel greeting-card">
+        <div class="greeting-art">
+          <div class="couple-tile" aria-hidden="true"></div>
+          <strong class="script" id="couple-caption"></strong>
+          <small>Forever my favorite person</small>
+        </div>
+        <div class="greeting-copy">
+          <span class="eyebrow">Happy New Year ♥</span>
+          <h2>Hello, <em data-name></em></h2>
+          <p id="greeting-message"></p>
+          <div class="stats"><div><b>365</b><small>New Days</small></div><div><b>∞</b><small>Hugs For You</small></div><div><b>1</b><small>Love Forever</small></div></div>
+          <div class="actions"><button class="primary" data-go="2">Listen To Our 3 Songs →</button><button class="secondary" id="send-love">Send Love ♥</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="page" id="songs" aria-label="Our jukebox" hidden>
+      <div class="section-wrap">
+        <header class="section-heading"><span class="eyebrow">Page 2 · Our Jukebox</span><h2>3 Songs That Feel Like <em>Us</em></h2><p>Pick any of our 3 songs from the queue and enjoy the cute vibes</p></header>
+        <div class="panel player-panel">
+          <div class="deck inset">
+            <div class="turntable" aria-hidden="true"><div class="record"><span>♥</span></div><i class="tonearm"></i></div>
+            <h3 id="track-title"></h3><p id="track-artist"></p>
+            <div class="equalizer" aria-hidden="true">▂ ▃ ▂ ▅ ▃ ▂ ▄</div>
+            <input id="progress" type="range" min="0" max="100" value="0" aria-label="Song progress" disabled>
+            <div class="time"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+            <div class="transport"><button class="round" id="previous" aria-label="Previous song">‹</button><button class="primary" id="play">▶ Play</button><button class="round" id="next" aria-label="Next song">›</button></div>
+            <p class="status" id="audio-status" role="status"></p>
+            <audio id="audio" preload="none"></audio>
+          </div>
+          <div class="queue"><div id="track-list"></div><div class="track-note inset" id="track-note"></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="page" id="memories" aria-label="Our memories" hidden>
+      <div class="section-wrap">
+        <header class="section-heading"><span class="eyebrow">Page 3 · Memories</span><h2><span class="heading-icon">📷</span> Our Cute <em>Moments</em> <span class="heading-icon">💌</span></h2><p>Tap any photo to read the little note behind it</p></header>
+        <div id="photo-grid" class="photo-grid"></div>
+      </div>
+    </section>
+    <section class="page" id="letter" aria-label="A little note" hidden>
+      <div class="section-wrap letter-wrap">
+        <header class="section-heading"><span class="eyebrow">Page 4 · Love Letter</span><h2><span class="heading-icon">✉</span> A Little Note From <em>Me</em></h2><p>Tap the wax seal to open your letter</p></header>
+        <button class="envelope" id="envelope" aria-expanded="false"><span class="flap"></span><span class="seal">♥</span><span class="seal-label">Tap seal to open</span></button>
+        <article class="panel letter-card" id="letter-card" hidden><h3 class="script" id="letter-title"></h3><div id="letter-body"></div><p class="script signature" id="signature"></p><button class="secondary" id="close-letter">Fold letter ♥</button></article>
+      </div>
+    </section>
+    <section class="page" id="forever" aria-label="Forever with you" hidden>
+      <div class="section-wrap">
+        <header class="panel forever-heading"><div class="couple-tile" aria-hidden="true"></div><div><span class="eyebrow">Page 5 · Forever With You</span><h2>Happy New Year, <em data-name></em> ♥</h2><p id="promise-intro"></p></div></header>
+        <div class="promise-grid" id="promise-grid"></div>
+        <article class="panel wish"><span class="heading-icon">💌</span><span class="eyebrow">One Last Wish</span><h3>Happy New Year, <em data-name></em>!</h3><p id="wish-text"></p><button class="primary" id="replay">↻ Back to the beginning</button></article>
+      </div>
+    </section>
+  </main>
+  <nav class="pager" aria-label="Page navigation"><button id="prev-page" aria-label="Previous page">‹</button><div id="page-dots"></div><button id="next-page" aria-label="Next page">›</button></nav>
+  <dialog id="photo-dialog"><button class="dialog-close" aria-label="Close memory">×</button><div id="dialog-photo"></div><h3 class="script" id="dialog-title"></h3><p id="dialog-note"></p></dialog>
+  <div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
